@@ -605,7 +605,7 @@ multiImages:
   - name: retroarch
     runset: set-b
     singleapp: true
-    base: core-ubuntu-jammy
+    base: core-ubuntu-noble
     dockerfile: dockerfile-kasm-retroarch
     changeFiles:
       - dockerfile-kasm-retroarch
