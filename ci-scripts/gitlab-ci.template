@@ -118,7 +118,9 @@ test_{{ IMAGE.name }}:
   stage: test
   # Non-blocking on integ/otel-openapi-pubsub: the Playwright suite can't pass
   # against the integ backend yet, and a failed test would otherwise skip the
-  # manifest job that publishes the image. Remove before merging to develop.
+  # manifest job that publishes the image. Before merging to develop, replace
+  # with develop's `allow_failure: exit_codes: [3]` (test.sh exits 3 when only
+  # the session-integrity checks failed).
   allow_failure: true
   image: "node:24"
   before_script:
@@ -148,10 +150,6 @@ test_{{ IMAGE.name }}:
   tags:
     - oci-amd-scheduled
   retry: 1
-  # test.sh exits 3 when only the session-integrity checks failed: shown as
-  # passed with warnings until those checks are trusted.
-  allow_failure:
-    exit_codes: [3]
   artifacts:
     # kasmweb-checkout/ prefix: test.sh runs playwright from that directory,
     # so its relative output paths resolve there.
@@ -175,7 +173,9 @@ test_{{ IMAGE.name }}:
   stage: test
   # Non-blocking on integ/otel-openapi-pubsub: the Playwright suite can't pass
   # against the integ backend yet, and a failed test would otherwise skip the
-  # manifest job that publishes the image. Remove before merging to develop.
+  # manifest job that publishes the image. Before merging to develop, replace
+  # with develop's `allow_failure: exit_codes: [3]` (test.sh exits 3 when only
+  # the session-integrity checks failed).
   allow_failure: true
   image: "node:24"
   before_script:
@@ -204,10 +204,6 @@ test_{{ IMAGE.name }}:
   tags:
     - oci-amd-scheduled
   retry: 1
-  # test.sh exits 3 when only the session-integrity checks failed: shown as
-  # passed with warnings until those checks are trusted.
-  allow_failure:
-    exit_codes: [3]
   artifacts:
     # See the matching multiImages test_ job comment above -- same reasoning.
     when: always
