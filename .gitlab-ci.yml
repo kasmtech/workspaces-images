@@ -1,4 +1,4 @@
-############ 
+############
 # Settings #
 ############
 image: docker:29.4.3
@@ -10,7 +10,7 @@ stages:
 variables:
   BASE_TAG: "integ_otel-openapi-pubsub"
   USE_PRIVATE_IMAGES: 1
-  KASM_RELEASE: "1.18.0"
+  KASM_RELEASE: "1.20.0"
   # Once DEVOPS-74 has merged and shipped in a release (both kasm_backend
   # and kasmweb), switch test.sh back to a static installer pinned to the
   # latest release instead of TEST_INSTALLER_ROLLING below.
@@ -84,7 +84,7 @@ pipeline_readme:
     include:
       - artifact: gitlab-ci.yml
         job: template
-        
+
 pipeline_readme_quay:
   stage: run
   only:
@@ -96,7 +96,7 @@ pipeline_readme_quay:
     include:
       - artifact: gitlab-ci.yml
         job: template
-        
+
 pipeline_revert:
   stage: run
   only:
