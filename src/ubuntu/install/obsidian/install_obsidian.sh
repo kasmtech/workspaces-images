@@ -14,7 +14,7 @@ die() { local code=$1; shift; log "ERROR: $*"; exit "$code"; }
 
 api_get() {
   local url=$1
-  if [[ -n "${GITHUB_TOKEN:-}" ]]; then
+  if [[ -n "${GITHUB_TOKEN:-}" && $url == 'https://api.github.com/'* ]]; then
     curl -fsSL -K <(printf 'header = "Authorization: Bearer %s"\n' "$GITHUB_TOKEN") \
       -H 'Accept: application/vnd.github+json' "$url"
   else
@@ -57,7 +57,7 @@ fi
 
 install -d -m 755 "$APP_DIR"
 
-if ! curl -fsSL "$DOWNLOAD_URL" -o "$TARGET"; then
+if ! curl -fsSL --retry 3 "$DOWNLOAD_URL" -o "$TARGET"; then
   die 4 "failed to download ${TAG} from ${DOWNLOAD_URL}. Check network access and release availability."
 fi
 
