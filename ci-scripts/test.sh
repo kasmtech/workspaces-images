@@ -21,6 +21,33 @@ apk add \
   jq \
   openssh-client
 
+# https://gist.github.com/nathforge/62456d9b18e276954f58eb61bf234c17
+expbackoff() {
+    # Exponential backoff: retries a command upon failure, scaling up the delay between retries.
+    # Example: "expbackoff my_command --with --some --args --maybe"
+    local MAX_RETRIES=${EXPBACKOFF_MAX_RETRIES:-8} # Max number of retries
+    local BASE=${EXPBACKOFF_BASE:-5} # Base value for backoff calculation
+    local MAX=${EXPBACKOFF_MAX:-120} # Max value for backoff calculation
+    local FAILURES=0
+    while ! "$@"; do
+        FAILURES=$(( FAILURES + 1 ))
+        if (( FAILURES > MAX_RETRIES )); then
+            echo "$@" >&2
+            echo " * Failed, max retries exceeded" >&2
+            return 1
+        else
+            local SECONDS=$(( BASE * 2 ** (FAILURES - 1) ))
+            if (( SECONDS > MAX )); then
+                    SECONDS=$MAX
+            fi
+            echo "$@" >&2
+            echo " * $FAILURES failure(s), retrying in $SECONDS second(s)" >&2
+            sleep "$SECONDS"
+            echo
+        fi
+    done
+}
+
 ## Functions ##
 # Ami locater
 getami () {
@@ -171,7 +198,12 @@ for IP in "${IPS[@]}"; do
     -oConnectTimeout=10 \
     -oStrictHostKeyChecking=no \
     ${USER}@${IP} \
-    "sudo mv -v /tmp/sources.list /etc/apt/sources.list && sudo rm -vf /etc/apt/sources.list.d/ubuntu.sources && sudo apt-get update -o APT::Update::Error-Mode=any"
+    "sudo mv -v /tmp/sources.list /etc/apt/sources.list && sudo rm -vf /etc/apt/sources.list.d/ubuntu.sources"
+  expbackoff timeout ${APT_UPDATE_TIMEOUT} ssh \
+    -oConnectTimeout=10 \
+    -oStrictHostKeyChecking=no \
+    ${USER}@${IP} \
+    "sudo apt-get update -o APT::Update::Error-Mode=any"
 done
 
 # Sleep here to ensure subsequent connections don't fail
