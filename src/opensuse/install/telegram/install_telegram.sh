@@ -13,11 +13,11 @@ if [ -z ${SKIP_CLEAN+x} ]; then
   zypper clean --all
 fi
 
-wget -q https://telegram.org/dl/desktop/linux -O /tmp/telegram.tgz
+wget https://telegram.org/dl/desktop/linux -O /tmp/telegram.tgz
 tar -xvf /tmp/telegram.tgz -C /opt/
 rm -rf /tmp/telegram.tgz
 
-wget -q https://kasm-static-content.s3.amazonaws.com/icons/telegram.png -O /opt/Telegram/telegram_icon.png
+wget https://kasm-static-content.s3.amazonaws.com/icons/telegram.png -O /opt/Telegram/telegram_icon.png
 
 cat >/usr/share/applications/telegram.desktop <<EOL
 [Desktop Entry]

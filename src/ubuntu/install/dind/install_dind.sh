@@ -43,7 +43,7 @@ echo 'hosts: files dns' > /etc/nsswitch.conf
 usermod -aG docker kasm-user
 
 # Install k3d tools
-wget -q -O - https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | bash
+wget -O - https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | bash
 curl -o \
     /usr/local/bin/kubectl -L \
     "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/${ARCH}/kubectl"
