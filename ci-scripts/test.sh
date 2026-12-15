@@ -154,6 +154,7 @@ trap turnoff ERR
 
 # Make sure the instance is up
 for IP in "${IPS[@]}"; do
+  uptime_successes=0
   while :; do
     sleep 2
     UPTIME=$(ssh \
@@ -163,6 +164,10 @@ for IP in "${IPS[@]}"; do
      'uptime'|| :)
     if [ -z "${UPTIME}" ]; then
       echo "Waiting for ${IP} to be up"
+      uptime_successes=0
+    elif [[ $uptime_successes -lt 2 ]]; then
+      echo "Waiting for ${IP} to be up 3 times in a row"
+      uptime_successes=$(( uptime_successes + 1 ))
     else
       echo "${IP} up ${UPTIME}"
       break
