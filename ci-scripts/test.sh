@@ -25,7 +25,7 @@ apk add \
 expbackoff() {
     # Exponential backoff: retries a command upon failure, scaling up the delay between retries.
     # Example: "expbackoff my_command --with --some --args --maybe"
-    local MAX_RETRIES=${EXPBACKOFF_MAX_RETRIES:-8} # Max number of retries
+    local MAX_RETRIES=${EXPBACKOFF_MAX_RETRIES:-3} # Max number of retries
     local BASE=${EXPBACKOFF_BASE:-5} # Base value for backoff calculation
     local MAX=${EXPBACKOFF_MAX:-120} # Max value for backoff calculation
     local FAILURES=0
