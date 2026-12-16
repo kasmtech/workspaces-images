@@ -7,7 +7,7 @@ if [ "$(arch)" == "aarch64" ] ; then
 fi
 
 
-wget -q https://zoom.us/client/latest/zoom_openSUSE_$(arch).rpm
+wget https://zoom.us/client/latest/zoom_openSUSE_$(arch).rpm
 wget -O /tmp/package-signing-key.pub https://zoom.us/linux/download/pubkey
 rpm --import /tmp/package-signing-key.pub
 rm -f /tmp/package-signing-key.pub

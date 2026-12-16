@@ -3,7 +3,7 @@ set -ex
 
 # Install vsCode
 ARCH=$(arch | sed 's/aarch64/arm64/g' | sed 's/x86_64/x64/g')
-wget -q https://update.code.visualstudio.com/latest/linux-deb-${ARCH}/stable -O vs_code.deb
+wget https://update.code.visualstudio.com/latest/linux-deb-${ARCH}/stable -O vs_code.deb
 apt-get update
 apt-get install -y ./vs_code.deb
 

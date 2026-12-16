@@ -2,7 +2,7 @@
 set -ex
 
 # Install Atom
-wget -qO - https://packagecloud.io/AtomEditor/atom/gpgkey | apt-key add -
+wget -O - https://packagecloud.io/AtomEditor/atom/gpgkey | apt-key add -
 echo "deb [arch=amd64] https://packagecloud.io/AtomEditor/atom/any/ any main" \
   > /etc/apt/sources.list.d/atom.list
 apt-get update
