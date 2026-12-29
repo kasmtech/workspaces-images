@@ -8,6 +8,8 @@ ENV STARTUPDIR /dockerstartup
 ENV INST_SCRIPTS $STARTUPDIR/install
 WORKDIR $HOME
 
+ENV LP_NUM_THREADS=1
+
 ######### Customize Container Here ###########
 
 
