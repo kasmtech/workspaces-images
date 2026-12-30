@@ -2,7 +2,7 @@
 set -ex
 
 # Install Postman
-wget -q https://dl.pstmn.io/download/latest/linux64 -O postman.tar.gz
+wget https://dl.pstmn.io/download/latest/linux64 -O postman.tar.gz
 mkdir -p /opt/
 tar -xvzf postman.tar.gz  -C /opt/
 rm postman.tar.gz

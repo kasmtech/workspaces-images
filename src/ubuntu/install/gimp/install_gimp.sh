@@ -10,9 +10,9 @@ GIMP_VERSION=$(curl -s https://www.gimp.org/downloads/ | grep -Po '(?is)current 
 GIMP_MINOR=$(echo "${GIMP_VERSION}" | cut -d. -f1,2)
 
 if [ "${ARCH}" == "amd64" ]; then
-  wget -q https://download.gimp.org/gimp/v${GIMP_MINOR}/linux/GIMP-${GIMP_VERSION}-x86_64.AppImage -O gimp.AppImage
+  wget https://download.gimp.org/gimp/v${GIMP_MINOR}/linux/GIMP-${GIMP_VERSION}-x86_64.AppImage -O gimp.AppImage
 else
-  wget -q https://download.gimp.org/gimp/v${GIMP_MINOR}/linux/GIMP-${GIMP_VERSION}-aarch64.AppImage -O gimp.AppImage
+  wget https://download.gimp.org/gimp/v${GIMP_MINOR}/linux/GIMP-${GIMP_VERSION}-aarch64.AppImage -O gimp.AppImage
 fi
 
 chmod +x gimp.AppImage

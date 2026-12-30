@@ -20,7 +20,7 @@ version=4.12.2
 
 
 # This path may not be accurate once arm64 support arrives. Specifically I don't know if it will still be under x64
-wget -q https://downloads.slack-edge.com/releases/linux/${version}/prod/x64/slack-${version}-0.1.fc21.x86_64.rpm -O slack.rpm
+wget https://downloads.slack-edge.com/releases/linux/${version}/prod/x64/slack-${version}-0.1.fc21.x86_64.rpm -O slack.rpm
 zypper install -yn libXss1 libsecret-1-0 libappindicator3-1
 rpm -i --nodeps slack.rpm
 if [ -z ${SKIP_CLEAN+x} ]; then

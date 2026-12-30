@@ -26,7 +26,7 @@ echo "Using Tor Browser version: $TORBROWSER_VERSION for $TOR_PLATFORM"
 
 # Construct official download URL
 FULL_TOR_URL="https://dist.torproject.org/torbrowser/${TORBROWSER_VERSION}/tor-browser-linux-${TOR_PLATFORM}-${TORBROWSER_VERSION}.tar.xz"
-wget --quiet "${FULL_TOR_URL}" -O /tmp/torbrowser.tar.xz
+wget "${FULL_TOR_URL}" -O /tmp/torbrowser.tar.xz
 tar -xJf /tmp/torbrowser.tar.xz -C $TOR_HOME
 rm /tmp/torbrowser.tar.xz
 
