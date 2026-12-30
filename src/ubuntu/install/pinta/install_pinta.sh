@@ -18,7 +18,7 @@ if grep -q Jammy /etc/os-release || grep -q Noble /etc/os-release;  then
   PINTA_DOWNLOAD_URL="https://github.com/PintaProject/Pinta/releases/download/3.0.5/pinta-3.0.5.tar.gz"
 
 
-  wget -q ${PINTA_DOWNLOAD_URL} -O /tmp/pinta-${PINTA_VERSION}.tar.gz
+  wget ${PINTA_DOWNLOAD_URL} -O /tmp/pinta-${PINTA_VERSION}.tar.gz
   tar -xvzf /tmp/pinta-${PINTA_VERSION}.tar.gz -C /tmp
   cd /tmp/pinta-${PINTA_VERSION}
   ./configure --prefix=/usr/local

@@ -5,7 +5,7 @@
 SCRIPT_PATH="$( cd "$(dirname "$0")" ; pwd -P )"
 set -ex
 sh -c 'echo "deb https://hub.unity3d.com/linux/repos/deb stable main" > /etc/apt/sources.list.d/unityhub.list'
-wget -qO - https://hub.unity3d.com/linux/keys/public |  apt-key add -
+wget -O - https://hub.unity3d.com/linux/keys/public |  apt-key add -
 apt-get update
 apt-get install -y unityhub
 
@@ -29,7 +29,7 @@ fi
 # Example for pre-installing a unity Editor
 #mkdir -p $HOME/Unity/Hub/Editor/2021.3.6f1
 #cd /tmp/
-#wget -q https://download.unity3d.com/download_unity/7da38d85baf6/UnitySetup-2021.3.6f1 -O UnitySetup
+#wget https://download.unity3d.com/download_unity/7da38d85baf6/UnitySetup-2021.3.6f1 -O UnitySetup
 #chmod +x ./UnitySetup
 #yes | ./UnitySetup -u -l $HOME/Unity/Hub/Editor/2021.3.6f1
 #rm /tmp/UnitySetup

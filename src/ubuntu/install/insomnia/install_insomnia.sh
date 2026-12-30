@@ -2,7 +2,7 @@
 set -ex
 
 # Install Insomnia
-wget -q "https://updates.insomnia.rest/downloads/ubuntu/latest?&app=com.insomnia.app&source=website" -O insomnia.deb
+wget "https://updates.insomnia.rest/downloads/ubuntu/latest?&app=com.insomnia.app&source=website" -O insomnia.deb
 apt-get update
 apt-get install -y ./insomnia.deb
 rm insomnia.deb

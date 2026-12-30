@@ -7,7 +7,7 @@ if [ "${ARCH}" == "arm64" ] ; then
     echo "Zoom for arm64 currently not supported, skipping install"
     exit 0
 fi
-wget -q  https://zoom.us/client/latest/zoom_${ARCH}.deb
+wget https://zoom.us/client/latest/zoom_${ARCH}.deb
 apt-get update
 apt-get install -y ./zoom_${ARCH}.deb
 rm zoom_amd64.deb
