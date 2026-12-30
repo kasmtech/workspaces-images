@@ -5,7 +5,11 @@ set -ex
 SCRIPT_PATH="$( cd "$(dirname "$0")" ; pwd -P )"
 add-apt-repository -y ppa:libretro/stable
 apt-get update
-apt-get install -y retroarch unzip retroarch-assets libretro-core-info
+apt-get install -y \
+  retroarch=1.22.2+ppa1.1-1~ubuntu24.04.1 \
+  unzip \
+  retroarch-assets=1.22.2+ds1+ppa1.1-1~ubuntu24.04.1 \
+  libretro-core-info=1.22.2+ppa1.1-1~ubuntu24.04.1
 
 # Desktop icon
 cat >/usr/share/applications/RetroArch.desktop <<EOL
